@@ -4078,7 +4078,8 @@ window.AG = window.AG || {}; AG.MAPART_META = {"ember":{"sky":{"hi":[1920,1080],
         var shY = -bodyH * br + 0.12 * RH * br;
         c.fillStyle = player && player.teamColor || '#fff';
         if (q3) shY = -RH + (NECK + 0.05) * RH; // 3/4 view: the pennant rides the back shoulder
-        if (v3) c.globalAlpha = 0; else c.globalAlpha = 0.9; // v3: no pennant stuck on the coat (the flag / name plate carry the team colour) c.beginPath(); c.moveTo(-RW * 0.42, shY); c.lineTo(-RW * 0.12, shY - RH * 0.04); c.lineTo(-RW * 0.2, shY + RH * 0.06); c.closePath(); c.fill(); c.globalAlpha = 1;
+        // v3: no pennant stuck on the coat (the flag / name plate carry the team colour)
+        if (!v3) { c.globalAlpha = 0.9; c.beginPath(); c.moveTo(-RW * 0.42, shY); c.lineTo(-RW * 0.12, shY - RH * 0.04); c.lineTo(-RW * 0.2, shY + RH * 0.06); c.closePath(); c.fill(); c.globalAlpha = 1; }
         if (Cos) Cos.drawSetFx(c, av, gu, RH, ct);
         var grip = null; if (q3) { grip = [(rmeta.hand[0] - 0.5) * RW, -RH + rmeta.hand[1] * RH]; grip.shoulder = [0.1 * RW, -RH + (NECK + 0.08) * RH]; }
         else if (mount || P.stand) { L = L || legLook(av, rim); grip = drawHands(c, av, rim, RW, g, P, mount ? 'mount' : 'stand', ol, L, !!P.arm); }
